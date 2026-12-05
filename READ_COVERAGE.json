@@ -1,0 +1,24 @@
+{
+  "paper": {"title": "Model Collapse Demystified: The Case of Regression", "version": "arXiv v2", "url": "https://arxiv.org/abs/2402.07712v2", "pdf_sha256": "65a22afc098be2d2a6080ce3a9eb9c9468f2e6bedee1b579100e713ab8b0edc7"},
+  "depth": "express",
+  "sections_read": ["Abstract", "1 Introduction (summary of contributions)", "3 Theoretical Setup", "4.1 Warm-up: Unregularized Case (Theorem 4.1 and Remark)", "6.1 Simulated Data", "7 Concluding Remarks", "A.1 Proof of Theorem 4.1 and Lemma A.1"],
+  "pages_total": 24,
+  "pages_read": 9,
+  "pages_skimmed": 15,
+  "pages_read_list": [1, 2, 3, 4, 5, 6, 11, 12, 16],
+  "figures_total": 5,
+  "figures_inspected": ["Figure 1 (rendered as image from icml2024/regression-isotropic-simple.pdf)", "Figure 2 (caption only)", "Figure 3 (caption only)", "Figure 4 (caption only)"],
+  "code": {"repo": "none released", "commit": "", "license": "", "files_read": []},
+  "excluded": [
+    {"path": "Sections 4.2 to 4.6 (ridge and RMT formulas, over-parametrized collapse)", "reason": "skimmed; not the reproduced result"},
+    {"path": "Section 5 (power-law scaling laws, optimal regularization)", "reason": "skimmed; not the reproduced result"},
+    {"path": "Section 6.2 (kernel ridge regression on MNIST)", "reason": "not reproduced"},
+    {"path": "Appendix A.2 to C", "reason": "skimmed proofs of results not reproduced"}
+  ],
+  "open_questions": [
+    "The norm and direction of w0 used in Figure 1 are not stated; the curves at large lambda approach about 0.8, which suggests a norm near 1 but this is not given.",
+    "Figure 1 right panel uses lambda = 1e-3, not exact OLS; Theorem 4.1 is for lambda = 0. The gap this introduces is not quantified in the paper.",
+    "Section 6.1 says T ranges between 1 and 1,000,000 while the Figure 1 right panel axis shows roughly 300 to 10,000.",
+    "Whether the design matrices X_0 to X_{n-1} are resampled per generation in Figure 1 (Theorem 4.1 proof assumes independent draws with T0 >= d+2)."
+  ]
+}

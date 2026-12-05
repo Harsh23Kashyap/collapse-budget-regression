@@ -1,0 +1,327 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "At the same total synthetic budget of 33,000 samples over 10 generations, the growing schedule T_m = 600 m gives a downstream test error 2.018 times that of an equal split T_m = 3,300, over 20 of 20 evaluation seeds.",
+   "display_values": [
+    "33,000",
+    "10",
+    "600",
+    "2.018",
+    "3,300",
+    "20"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The 95% bootstrap interval for the ratio is 1.921 to 2.125, above the sealed support threshold of 1.25, so the verdict is supported.",
+   "display_values": [
+    "95",
+    "1.921",
+    "2.125",
+    "1.25"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The ratio predicted term by term from Lemma A.1 was 2.03, inside the interval.",
+   "display_values": [
+    "2.03",
+    "2.0265"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Equal split (control): mean test error 0.04428 against a Lemma A.1 prediction of 0.04431, ratio 0.999, SD 0.00342.",
+   "display_values": [
+    "0.04428",
+    "0.04431",
+    "0.999",
+    "0.00342"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Growing schedule: mean test error 0.08937 against a prediction of 0.08978, ratio 0.995, SD 0.00800.",
+   "display_values": [
+    "0.08937",
+    "0.08978",
+    "0.995",
+    "0.00800"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Constant schedule T_m = 600 (total 6,000): mean test error 0.40977 against a prediction of 0.40563, ratio 1.010, SD 0.03073.",
+   "display_values": [
+    "600",
+    "6,000",
+    "0.40977",
+    "0.40563",
+    "1.010",
+    "0.03073"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "All 3 of 3 arms are within the sealed 10% mechanism bound of their Lemma A.1 predictions.",
+   "display_values": [
+    "3",
+    "10"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "The baseline reproduced Theorem 4.1 at the Figure 1 setting in 8 of 8 cells on 3 development seeds per cell; the largest gap was n = 3, 11.5% below Lemma A.1.",
+   "display_values": [
+    "4.1",
+    "1",
+    "8",
+    "3",
+    "11.5",
+    "A.1"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A separately written validator recomputed the result and passed 27 of 27 checks, and rejected 10 of 10 planted corruptions.",
+   "display_values": [
+    "27",
+    "10"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun in the same locked environment matched 73 of 73 compared values bitwise, including all 60 per-seed values.",
+   "display_values": [
+    "73",
+    "60"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The Remark's harmonic-sum approximation for the growing schedule gives 0.06287, 30% below the measured 0.08937; it drops the 1 / (1 - phi0) factor, which is 2 at phi0 = 0.5.",
+   "display_values": [
+    "0.06287",
+    "30",
+    "0.08937",
+    "1",
+    "2",
+    "0.5"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Setting: d = 300, T0 = 600, T = 1000, n = 10, lambda = 0, sigma = 0.1, sigma0 = 0.2, isotropic Gaussian inputs.",
+   "display_values": [
+    "300",
+    "600",
+    "1000",
+    "10",
+    "0",
+    "0.1",
+    "0.2"
+   ]
+  }
+ ],
+ "summary": {
+  "n_seeds": 20,
+  "ratio": 2.018449762007614,
+  "ci95": [
+   1.9209837544636439,
+   2.1251091786735565
+  ],
+  "verdict": "supported",
+  "arms": {
+   "constant": {
+    "mean": 0.40976569353660597,
+    "sd": 0.030727646147897428,
+    "predicted": 0.40562963813570274,
+    "mean_over_predicted": 1.0101966301572853,
+    "mechanism_within_10pct": true
+   },
+   "growing": {
+    "mean": 0.08936861611555925,
+    "sd": 0.007999991027074445,
+    "predicted": 0.08978369823908657,
+    "mean_over_predicted": 0.9953768653812636,
+    "mechanism_within_10pct": true
+   },
+   "equal_budget": {
+    "mean": 0.044275868440079684,
+    "sd": 0.0034179787326303855,
+    "predicted": 0.04430518327282199,
+    "mean_over_predicted": 0.9993383430430297,
+    "mechanism_within_10pct": true
+   }
+  },
+  "secondary_harmonic_approx_growing": 0.06287121057292731
+ },
+ "per_seed": [
+  {
+   "seed": 100,
+   "constant": 0.4412593799755359,
+   "growing": 0.08824236023000694,
+   "equal_budget": 0.04487722664941762
+  },
+  {
+   "seed": 101,
+   "constant": 0.41574618670788255,
+   "growing": 0.08604769951443002,
+   "equal_budget": 0.03977676631506298
+  },
+  {
+   "seed": 102,
+   "constant": 0.4514648426092227,
+   "growing": 0.08907614868464951,
+   "equal_budget": 0.04014942755407504
+  },
+  {
+   "seed": 103,
+   "constant": 0.4560811504673643,
+   "growing": 0.08706180100944819,
+   "equal_budget": 0.04539002236040425
+  },
+  {
+   "seed": 104,
+   "constant": 0.37510640595278344,
+   "growing": 0.09470722576064475,
+   "equal_budget": 0.041232955442003325
+  },
+  {
+   "seed": 105,
+   "constant": 0.43447771777694144,
+   "growing": 0.08177566408321799,
+   "equal_budget": 0.0486501176777879
+  },
+  {
+   "seed": 106,
+   "constant": 0.40783276348201974,
+   "growing": 0.0957547838339931,
+   "equal_budget": 0.045305448591684463
+  },
+  {
+   "seed": 107,
+   "constant": 0.38508395001676,
+   "growing": 0.08958223335170509,
+   "equal_budget": 0.046787303030042623
+  },
+  {
+   "seed": 108,
+   "constant": 0.42677416931522416,
+   "growing": 0.09888183984691654,
+   "equal_budget": 0.04306717828651721
+  },
+  {
+   "seed": 109,
+   "constant": 0.42718023061037425,
+   "growing": 0.08663245486657277,
+   "equal_budget": 0.04795543370474655
+  },
+  {
+   "seed": 110,
+   "constant": 0.3537037295166562,
+   "growing": 0.09510522037408341,
+   "equal_budget": 0.046698218827788976
+  },
+  {
+   "seed": 111,
+   "constant": 0.36987088935361057,
+   "growing": 0.09337022769327841,
+   "equal_budget": 0.03910492320908334
+  },
+  {
+   "seed": 112,
+   "constant": 0.4271956330626986,
+   "growing": 0.07781427070281681,
+   "equal_budget": 0.04276507518936876
+  },
+  {
+   "seed": 113,
+   "constant": 0.39438779975601185,
+   "growing": 0.10374562296970608,
+   "equal_budget": 0.05093427397477679
+  },
+  {
+   "seed": 114,
+   "constant": 0.3865541228364634,
+   "growing": 0.10712003138012952,
+   "equal_budget": 0.04605338449802346
+  },
+  {
+   "seed": 115,
+   "constant": 0.42028793203935366,
+   "growing": 0.07937284673746647,
+   "equal_budget": 0.0390091020798796
+  },
+  {
+   "seed": 116,
+   "constant": 0.43553871128856664,
+   "growing": 0.08641533549693609,
+   "equal_budget": 0.04477440564790601
+  },
+  {
+   "seed": 117,
+   "constant": 0.40043458972685775,
+   "growing": 0.08439700532635752,
+   "equal_budget": 0.041506784081383793
+  },
+  {
+   "seed": 118,
+   "constant": 0.35585792301254204,
+   "growing": 0.08086925430373568,
+   "equal_budget": 0.047977102436205066
+  },
+  {
+   "seed": 119,
+   "constant": 0.43047574322525045,
+   "growing": 0.0814002961450899,
+   "equal_budget": 0.04350221924543602
+  }
+ ],
+ "schedules": {
+  "growing": [
+   600,
+   1200,
+   1800,
+   2400,
+   3000,
+   3600,
+   4200,
+   4800,
+   5400,
+   6000
+  ],
+  "equal_budget": [
+   3300,
+   3300,
+   3300,
+   3300,
+   3300,
+   3300,
+   3300,
+   3300,
+   3300,
+   3300
+  ],
+  "constant": [
+   600,
+   600,
+   600,
+   600,
+   600,
+   600,
+   600,
+   600,
+   600,
+   600
+  ]
+ },
+ "source_files": {
+  "results/extension-run-1/summary.json": "5f7dbe84bd2962bd2c10d915475d1770fcdd406797a305d4d45f592abe593688",
+  "results/extension-run-1/per_seed.json": "efb71ac6c65ee4e9441c8d3d64e4c653defcdeef6b2fab096defebaf80e098a2"
+ },
+ "data_sha256": "2a240918147f42eb7746d47fe10f7e1bc9479ca4a35a1ebbba30f04413dfd5b8"
+}

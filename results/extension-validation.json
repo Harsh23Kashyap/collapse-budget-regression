@@ -1,0 +1,270 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension-run-1/per_seed.json": "efb71ac6c65ee4e9441c8d3d64e4c653defcdeef6b2fab096defebaf80e098a2",
+  "results/extension-run-1/progress.jsonl": "baa153312adb16a5254602ead227eb4df78d0b6fcd61e361aafc9904bba34fcf",
+  "results/extension-run-1/summary.json": "5f7dbe84bd2962bd2c10d915475d1770fcdd406797a305d4d45f592abe593688"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort is seeds 100 to 119 in order",
+   "ok": true,
+   "detail": "20 rows"
+  },
+  {
+   "name": "no development seed in cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every row has exactly seed plus 3 arms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every arm value is a finite positive float",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress.jsonl rows equal per_seed.json rows",
+   "ok": true,
+   "detail": "20 progress rows"
+  },
+  {
+   "name": "n_seeds",
+   "ok": true,
+   "detail": "20 vs 20"
+  },
+  {
+   "name": "primary endpoint R recomputed (rel 1e-12)",
+   "ok": true,
+   "detail": "reported 2.018449762007614, recomputed 2.018449762007614"
+  },
+  {
+   "name": "ci95 recomputed (rel 1e-9, same bootstrap seed)",
+   "ok": true,
+   "detail": "reported [1.9209837544636439, 2.1251091786735565], recomputed [1.920983754463644, 2.125109178673556]"
+  },
+  {
+   "name": "half_width_log",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "verdict recomputed from protocol rule",
+   "ok": true,
+   "detail": "reported supported, recomputed supported"
+  },
+  {
+   "name": "constant: mean (rel 1e-12)",
+   "ok": true,
+   "detail": "0.40976569353660597 vs 0.40976569353660597"
+  },
+  {
+   "name": "constant: sd (rel 1e-9)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "constant: Lemma A.1 prediction (rel 1e-12)",
+   "ok": true,
+   "detail": "0.40562963813570274 vs 0.40562963813570274"
+  },
+  {
+   "name": "constant: mechanism flag",
+   "ok": true,
+   "detail": "mean/pred 1.0102"
+  },
+  {
+   "name": "growing: mean (rel 1e-12)",
+   "ok": true,
+   "detail": "0.08936861611555925 vs 0.08936861611555925"
+  },
+  {
+   "name": "growing: sd (rel 1e-9)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "growing: Lemma A.1 prediction (rel 1e-12)",
+   "ok": true,
+   "detail": "0.08978369823908657 vs 0.08978369823908657"
+  },
+  {
+   "name": "growing: mechanism flag",
+   "ok": true,
+   "detail": "mean/pred 0.9954"
+  },
+  {
+   "name": "equal_budget: mean (rel 1e-12)",
+   "ok": true,
+   "detail": "0.044275868440079684 vs 0.044275868440079684"
+  },
+  {
+   "name": "equal_budget: sd (rel 1e-9)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "equal_budget: Lemma A.1 prediction (rel 1e-12)",
+   "ok": true,
+   "detail": "0.04430518327282199 vs 0.04430518327282199"
+  },
+  {
+   "name": "equal_budget: mechanism flag",
+   "ok": true,
+   "detail": "mean/pred 0.9993"
+  },
+  {
+   "name": "growing and equal_budget share total budget 33,000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ratio identity: R equals growing mean over equal_budget mean in summary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary harmonic approximation (rel 1e-12)",
+   "ok": true,
+   "detail": "0.06287121057292731"
+  },
+  {
+   "name": "sealed files unchanged since freeze",
+   "ok": true,
+   "detail": "6 files, changed: []"
+  },
+  {
+   "name": "run receipt present and readable",
+   "ok": true,
+   "detail": "results/receipts/extension-run-1.json.gz"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap first two per-seed rows",
+   "rejected": true,
+   "failed_checks": [
+    "cohort is seeds 100 to 119 in order"
+   ]
+  },
+  {
+   "name": "reorder: swap two progress records",
+   "rejected": true,
+   "failed_checks": [
+    "progress.jsonl rows equal per_seed.json rows"
+   ]
+  },
+  {
+   "name": "score change: one growing value up 0.1%",
+   "rejected": true,
+   "failed_checks": [
+    "progress.jsonl rows equal per_seed.json rows",
+    "primary endpoint R recomputed (rel 1e-12)",
+    "ci95 recomputed (rel 1e-9, same bootstrap seed)",
+    "half_width_log",
+    "growing: mean (rel 1e-12)",
+    "growing: sd (rel 1e-9)"
+   ]
+  },
+  {
+   "name": "score change: reported R rounded to 3 places",
+   "rejected": true,
+   "failed_checks": [
+    "primary endpoint R recomputed (rel 1e-12)",
+    "ratio identity: R equals growing mean over equal_budget mean in summary"
+   ]
+  },
+  {
+   "name": "score change: constant arm mean down 1%",
+   "rejected": true,
+   "failed_checks": [
+    "constant: mean (rel 1e-12)"
+   ]
+  },
+  {
+   "name": "membership change: seed 119 replaced by dev seed 5",
+   "rejected": true,
+   "failed_checks": [
+    "cohort is seeds 100 to 119 in order"
+   ]
+  },
+  {
+   "name": "membership change: drop seed 119",
+   "rejected": true,
+   "failed_checks": [
+    "cohort is seeds 100 to 119 in order"
+   ]
+  },
+  {
+   "name": "membership change: duplicate seed 100",
+   "rejected": true,
+   "failed_checks": [
+    "cohort is seeds 100 to 119 in order"
+   ]
+  },
+  {
+   "name": "label flip: swap growing and equal_budget in every row",
+   "rejected": true,
+   "failed_checks": [
+    "progress.jsonl rows equal per_seed.json rows",
+    "primary endpoint R recomputed (rel 1e-12)",
+    "ci95 recomputed (rel 1e-9, same bootstrap seed)",
+    "half_width_log",
+    "verdict recomputed from protocol rule",
+    "growing: mean (rel 1e-12)",
+    "growing: sd (rel 1e-9)",
+    "growing: mechanism flag",
+    "equal_budget: mean (rel 1e-12)",
+    "equal_budget: sd (rel 1e-9)",
+    "equal_budget: mechanism flag"
+   ]
+  },
+  {
+   "name": "label flip: verdict changed",
+   "rejected": true,
+   "failed_checks": [
+    "verdict recomputed from protocol rule"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 2.018449762007614,
+  "ci95": [
+   1.920983754463644,
+   2.125109178673556
+  ],
+  "verdict": "supported",
+  "n_seeds": 20,
+  "half_width_log": 0.05049287615874393,
+  "arms": {
+   "constant": {
+    "mean": 0.40976569353660597,
+    "sd": 0.030727646147897428,
+    "predicted": 0.40562963813570274,
+    "mean_over_predicted": 1.0101966301572853,
+    "within_10pct": true
+   },
+   "growing": {
+    "mean": 0.08936861611555925,
+    "sd": 0.007999991027074445,
+    "predicted": 0.08978369823908657,
+    "mean_over_predicted": 0.9953768653812636,
+    "within_10pct": true
+   },
+   "equal_budget": {
+    "mean": 0.044275868440079684,
+    "sd": 0.0034179787326303855,
+    "predicted": 0.04430518327282199,
+    "mean_over_predicted": 0.9993383430430297,
+    "within_10pct": true
+   }
+  },
+  "secondary_harmonic_approx_growing": 0.06287121057292731,
+  "predicted_ratio": 2.026482944133589
+ }
+}

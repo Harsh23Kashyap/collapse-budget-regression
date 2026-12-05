@@ -1,0 +1,94 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "s058-bench"
+ ],
+ "steps": [
+  {
+   "name": "pick seed 104",
+   "actions": [
+    {
+     "click": "[data-seed='104']"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#sel-seed",
+      "104"
+     ]
+    },
+    {
+     "count": [
+      "[aria-pressed='true']",
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "compare with seed 110",
+   "actions": [
+    {
+     "select": [
+      "#compare",
+      "110"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#compare-out",
+      "seed 110"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open limits",
+   "actions": [
+    {
+     "click": "details:nth-of-type(2) summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "details:nth-of-type(2) p"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ },
+ "export": {
+  "before": [
+   {
+    "click": "[data-seed='107']"
+   }
+  ],
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "colorSchemes": [
+  "dark"
+ ],
+ "minTabStops": 5
+}

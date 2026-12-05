@@ -1,0 +1,136 @@
+{
+ "pairs": [
+  {
+   "name": "light text on bg",
+   "fg": "#22261d",
+   "bg": "#f3f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on bg",
+   "fg": "#4c5243",
+   "bg": "#f3f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light accent text on bg",
+   "fg": "#54720c",
+   "bg": "#f3f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light rule and control border on bg",
+   "fg": "#7c836c",
+   "bg": "#f3f4ee",
+   "kind": "ui"
+  },
+  {
+   "name": "light equal-split series on bg",
+   "fg": "#3e4450",
+   "bg": "#f3f4ee",
+   "kind": "ui"
+  },
+  {
+   "name": "light text on surface",
+   "fg": "#22261d",
+   "bg": "#e8eadf",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on surface",
+   "fg": "#4c5243",
+   "bg": "#e8eadf",
+   "kind": "text"
+  },
+  {
+   "name": "light accent text on surface",
+   "fg": "#54720c",
+   "bg": "#e8eadf",
+   "kind": "text"
+  },
+  {
+   "name": "light rule and control border on surface",
+   "fg": "#7c836c",
+   "bg": "#e8eadf",
+   "kind": "ui"
+  },
+  {
+   "name": "light equal-split series on surface",
+   "fg": "#3e4450",
+   "bg": "#e8eadf",
+   "kind": "ui"
+  },
+  {
+   "name": "light button text on accent",
+   "fg": "#f3f4ee",
+   "bg": "#54720c",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on bg",
+   "fg": "#e6e8df",
+   "bg": "#1b1e17",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on bg",
+   "fg": "#b5baa8",
+   "bg": "#1b1e17",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent text on bg",
+   "fg": "#a9c766",
+   "bg": "#1b1e17",
+   "kind": "text"
+  },
+  {
+   "name": "dark rule and control border on bg",
+   "fg": "#7f8771",
+   "bg": "#1b1e17",
+   "kind": "ui"
+  },
+  {
+   "name": "dark equal-split series on bg",
+   "fg": "#c4c9d4",
+   "bg": "#1b1e17",
+   "kind": "ui"
+  },
+  {
+   "name": "dark text on surface",
+   "fg": "#e6e8df",
+   "bg": "#262a20",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on surface",
+   "fg": "#b5baa8",
+   "bg": "#262a20",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent text on surface",
+   "fg": "#a9c766",
+   "bg": "#262a20",
+   "kind": "text"
+  },
+  {
+   "name": "dark rule and control border on surface",
+   "fg": "#7f8771",
+   "bg": "#262a20",
+   "kind": "ui"
+  },
+  {
+   "name": "dark equal-split series on surface",
+   "fg": "#c4c9d4",
+   "bg": "#262a20",
+   "kind": "ui"
+  },
+  {
+   "name": "dark button text on accent",
+   "fg": "#1b1e17",
+   "bg": "#a9c766",
+   "kind": "text"
+  }
+ ]
+}

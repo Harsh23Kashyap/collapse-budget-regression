@@ -1,0 +1,34 @@
+{
+ "n_seeds": 20,
+ "ratio": 2.018449762007614,
+ "ci95": [
+  1.9209837544636439,
+  2.1251091786735565
+ ],
+ "half_width_log": 0.05049287615874409,
+ "verdict": "supported",
+ "arms": {
+  "constant": {
+   "mean": 0.40976569353660597,
+   "sd": 0.030727646147897428,
+   "predicted": 0.40562963813570274,
+   "mean_over_predicted": 1.0101966301572853,
+   "mechanism_within_10pct": true
+  },
+  "growing": {
+   "mean": 0.08936861611555925,
+   "sd": 0.007999991027074445,
+   "predicted": 0.08978369823908657,
+   "mean_over_predicted": 0.9953768653812636,
+   "mechanism_within_10pct": true
+  },
+  "equal_budget": {
+   "mean": 0.044275868440079684,
+   "sd": 0.0034179787326303855,
+   "predicted": 0.04430518327282199,
+   "mean_over_predicted": 0.9993383430430297,
+   "mechanism_within_10pct": true
+  }
+ },
+ "secondary_harmonic_approx_growing": 0.06287121057292731
+}

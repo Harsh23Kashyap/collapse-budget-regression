@@ -1,0 +1,9 @@
+{
+ "slug": "study-058",
+ "institution": "New York University",
+ "area": "machine learning theory: model collapse under recursive training on synthetic data",
+ "accent": "#54720c",
+ "type_pairing": "Iowan Old Style headings and text / Avenir Next Condensed labels / SF Mono seeds and figures",
+ "archetype": "copy-generation sheet: question, paper result and our finding beside one saved seed's two generation ladders, then the paper half beside our half under setting-named headings, then a seed bench with seed list, evidence sheet, compare picker and export, one 20-seed paired error strip, then closed disclosures",
+ "signature": "generation ladder: ten rungs, one per synthetic generation, each rung's length set by that generation's generator sample count, the growing schedule (600 m) above the equal split (3,300), with the accent only on the rungs where growing spends fewer samples than the equal split"
+}

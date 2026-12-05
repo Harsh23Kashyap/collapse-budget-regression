@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Model collapse in regression: growing against equal synthetic budgets</title>
+  <meta name="description" content="An independent study of Model Collapse Demystified: The Case of Regression. At the same 33,000 synthetic samples over 10 generations, the growing schedule's test error is 2.018 times the equal split's.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of Dohmatob, Feng and Kempe, NeurIPS</p>
+    <h1>Copies of copies: where a synthetic data budget should go</h1>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded, so the seed bench and the figures are unavailable. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="lead" aria-labelledby="q-title">
+        <div class="lead-text">
+          <h2 id="q-title">The question</h2>
+          <p class="question">When a regression model is trained on data labelled by a model that was itself trained on synthetic labels, for 10 generations, how much test error builds up, and does it matter how the synthetic samples are split across those generations?</p>
+          <h3>What the paper showed</h3>
+          <p>Theorem 4.1 gives the test error in closed form: each generation adds its own variance term, so error grows with the number of generations. A Remark after the theorem suggests growing each generation's sample count, T_m = 600 m, to keep that growth in check.</p>
+          <h3>What we found at 33,000 samples over 10 generations</h3>
+          <p class="finding">Holding the total fixed at 33,000 samples, the growing schedule's test error is <strong class="fig">2.018</strong> times that of an equal split of 3,300 per generation, over 20 of 20 evaluation seeds (95% interval 1.921 to 2.125).</p>
+          <p>Control, the equal split: mean test error 0.04428 against a Lemma A.1 prediction of 0.04431.</p>
+          <p><a class="action" href="#bench">Open the seed bench</a></p>
+        </div>
+        <figure class="example" aria-labelledby="example-cap">
+          <figcaption id="example-cap">Saved example, seed <span id="ex-seed" class="mono"></span>: samples per generation for the two schedules</figcaption>
+          <div id="ladder"></div>
+          <dl class="pair-list ex-values" id="ex-values"></dl>
+        </figure>
+      </section>
+
+      <div class="halves">
+        <section class="half" aria-labelledby="paper-title">
+          <h2 id="paper-title">The paper, at its Figure 1 setting: constant 600 samples per generation</h2>
+          <p><strong>What it set out to do.</strong> Explain model collapse with a model simple enough to solve exactly: ordinary or ridge regression where every generation's labels come from the previous generation's fitted model plus fresh noise.</p>
+          <p><strong>Method in plain terms.</strong> Start from a true weight vector. Fit a label faker on 600 samples labelled by it, use that faker to label the next 600 samples, and repeat. After n generations, fit the downstream model on 1000 samples from the last faker and measure its distance from the true weights. Theorem 4.1 and Lemma A.1 give that distance as a sum of one term per generation.</p>
+          <p><strong>What we reproduced and how close we came.</strong> No code was released, so we wrote the chain in numpy. At d = 300, sigma = 0.1 and sigma0 = 0.2, 8 of 8 cells (lambda 0 and 1e-3, n of 0, 1, 3 and 10) were within tolerance of the theorem on 3 development seeds per cell. The largest gap was n = 3, 11.5% below Lemma A.1.</p>
+        </section>
+        <section class="half" aria-labelledby="ours-title">
+          <h2 id="ours-title">Our study: the same 33,000 samples over 10 generations, split two ways</h2>
+          <p><strong>The extension.</strong> The Remark compares its growing schedule with a constant one that uses far fewer samples. We gave an equal split the same total, 3,300 per generation, so only the allocation differs.</p>
+          <dl class="pair-list results">
+            <dt>Ratio, growing to equal split</dt><dd><span class="mono">2.018</span>, 95% interval <span class="mono">1.921</span> to <span class="mono">2.125</span>, 20 of 20 seeds; above the sealed support line of 1.25</dd>
+            <dt>Predicted ratio from Lemma A.1</dt><dd><span class="mono">2.03</span> (2.0265 unrounded), inside the interval</dd>
+            <dt>Equal split, 3,300 per generation</dt><dd>mean <span class="mono">0.04428</span>, predicted 0.04431 (ratio 0.999), SD 0.00342</dd>
+            <dt>Growing, 600 m per generation</dt><dd>mean <span class="mono">0.08937</span>, predicted 0.08978 (ratio 0.995), SD 0.00800</dd>
+          </dl>
+          <p>Both arms sit within the sealed 10% bound of their predictions. The reason is convexity: each generation adds a term in d / (T_m - d - 1), which is large when T_m is small, so the growing schedule's thin early generations cost more than its thick late ones save.</p>
+          <h3>Reference arm: constant 600 per generation, total 6,000</h3>
+          <p>Mean 0.40977 against a prediction of 0.40563 (ratio 1.010), SD 0.03073. All 3 of 3 arms are within the 10% bound, so the Remark's gain over this arm comes from the larger budget, not from growing.</p>
+          <h3>The Remark's approximation for the growing schedule</h3>
+          <p>Its harmonic-sum shortcut gives 0.06287, 30% below the measured 0.08937. It drops a 1 / (1 - phi0) factor, which is 2 at phi0 = 0.5.</p>
+        </section>
+      </div>
+
+      <section id="bench" class="bench" aria-labelledby="bench-title">
+        <h2 id="bench-title">Seed bench: 20 evaluation seeds at 33,000 samples over 10 generations</h2>
+        <p class="note">Pick a seed to see its three test errors. Compare it with another seed or the 20-seed mean, then export the pair with its provenance.</p>
+        <div class="bench-grid">
+          <div class="seed-col">
+            <h3 id="seed-list-label">Seeds</h3>
+            <div id="seed-list" class="seed-list" role="group" aria-labelledby="seed-list-label"></div>
+            <div class="walk">
+              <button id="play" type="button">Walk through seeds</button>
+              <button id="pause" type="button">Pause</button>
+              <p id="playstate" class="mono" aria-live="polite">stopped</p>
+            </div>
+          </div>
+          <div class="evidence">
+            <h3>Evidence for seed <span id="sel-seed" class="mono"></span></h3>
+            <dl class="pair-list" id="evidence"></dl>
+            <label class="compare-label" for="compare">Compare with</label>
+            <select id="compare"></select>
+            <div id="compare-out" class="compare-out" aria-live="polite"></div>
+            <button id="export" type="button" class="primary">Export this comparison</button>
+            <p class="note">The file carries the data hash and claim ids; <span class="mono">website/tools/check_export.py</span> checks it against the saved results.</p>
+          </div>
+        </div>
+        <figure class="chart" aria-labelledby="chart-cap">
+          <figcaption id="chart-cap">Test error per evaluation seed: growing (filled) and equal split (open), 20 seeds, linear scale</figcaption>
+          <div class="scroll-region" role="region" aria-label="Test error strip chart" tabindex="0"><div id="strip"></div></div>
+        </figure>
+      </section>
+
+      <section class="more" aria-labelledby="more-title">
+        <h2 id="more-title">Methods, limits, checks and sources</h2>
+        <details>
+          <summary>Methods: the equal-budget run</summary>
+          <p>Setting: d = 300, T0 = 600, T = 1000, n = 10, lambda = 0, sigma = 0.1, sigma0 = 0.2, isotropic Gaussian inputs, fresh inputs every generation. Each of the 20 seeds runs all three schedules. Test error is the exact squared distance to the true weights, which equals the paper's definition when the input covariance is the identity. The protocol and code were sealed before the run.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p>One setting only: no ridge, no non-isotropic inputs, no other generation counts. The baseline used 3 seeds per cell against the paper's 10 repeats. The bootstrap resamples arms independently, which ignores the shared true weights within a seed and can only widen the interval.</p>
+        </details>
+        <details>
+          <summary>Checks</summary>
+          <p>A validator written separately from the run code recomputed the result and passed 27 of 27 checks, and it rejected 10 of 10 planted corruptions. A clean rerun in the same locked environment matched 73 of 73 compared values bitwise, including all 60 per-seed values.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Paper: Elvis Dohmatob, Yunzhen Feng, Julia Kempe, "Model Collapse Demystified: The Case of Regression", <a href="https://arxiv.org/abs/2402.07712v2">arXiv 2402.07712v2</a>, NeurIPS 2024. No code from the authors was used; the chain was reimplemented from the paper. Interface review used the Unslop signs by Damir Sokolovsky under CC BY; see THIRD_PARTY_NOTICES.md.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Model Collapse Demystified: The Case of Regression"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
