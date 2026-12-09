@@ -42,8 +42,8 @@
       <div class="halves">
         <section class="half" aria-labelledby="paper-title">
           <h2 id="paper-title">The paper, at its Figure 1 setting: constant 600 samples per generation</h2>
-          <p><strong>What it set out to do.</strong> Explain model collapse with a model simple enough to solve exactly: ordinary or ridge regression where every generation's labels come from the previous generation's fitted model plus fresh noise.</p>
-          <p><strong>Method in plain terms.</strong> Start from a true weight vector. Fit a label faker on 600 samples labelled by it, use that faker to label the next 600 samples, and repeat. After n generations, fit the downstream model on 1000 samples from the last faker and measure its distance from the true weights. Theorem 4.1 and Lemma A.1 give that distance as a sum of one term per generation.</p>
+          <p><strong>Research question.</strong> Explain model collapse with a model simple enough to solve exactly: ordinary or ridge regression where every generation's labels come from the previous generation's fitted model plus fresh noise.</p>
+          <p><strong>Method.</strong> Start from a true weight vector. Fit a label faker on 600 samples labelled by it, use that faker to label the next 600 samples, and repeat. After n generations, fit the downstream model on 1000 samples from the last faker and measure its distance from the true weights. Theorem 4.1 and Lemma A.1 give that distance as a sum of one term per generation.</p>
           <p><strong>What we reproduced and how close we came.</strong> No code was released, so we wrote the chain in numpy. At d = 300, sigma = 0.1 and sigma0 = 0.2, 8 of 8 cells (lambda 0 and 1e-3, n of 0, 1, 3 and 10) were within tolerance of the theorem on 3 development seeds per cell. The largest gap was n = 3, 11.5% below Lemma A.1.</p>
         </section>
         <section class="half" aria-labelledby="ours-title">
