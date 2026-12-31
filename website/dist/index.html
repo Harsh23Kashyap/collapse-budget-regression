@@ -8,6 +8,11 @@
   <meta name="description" content="An independent study of Model Collapse Demystified: The Case of Regression. At the same 33,000 synthetic samples over 10 generations, the growing schedule's test error is 2.018 times the equal split's.">
   <script type="module" crossorigin src="/collapse-budget-regression/assets/main-CTCTHE80.js"></script>
   <link rel="stylesheet" crossorigin href="/collapse-budget-regression/assets/main-Drg-8_Dl.css">
+<style>
+@media (max-width: 500px) {
+  main .mono { word-break: break-all; }
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -15,7 +20,7 @@
     <p class="kicker">Independent study of Dohmatob, Feng and Kempe, NeurIPS</p>
     <h1>How should we split a fixed synthetic data budget across generations?</h1>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" hidden>
       <p>The saved results could not load. Check your connection and try again.</p>
@@ -24,7 +29,7 @@
     <div id="app">
       <section class="lead" aria-labelledby="q-title">
         <div class="lead-text">
-          <h2 id="q-title">The question</h2>
+          <h2 id="q-title">How to split the same data budget</h2>
           <p class="question">When a regression model is trained on data labelled by a model that was itself trained on synthetic labels, for 10 generations, how much test error builds up, and does it matter how the synthetic samples are split across those generations?</p>
           <h3>What the paper showed</h3>
           <p>Theorem 4.1 gives the test error in closed form: each generation adds its own variance term, so error grows with the number of generations. A Remark after the theorem suggests growing each generation's sample count, T_m = 600 m, to keep that growth in check.</p>
@@ -96,7 +101,7 @@
       <section class="more" aria-labelledby="more-title">
         <h2 id="more-title">Methods, limits, checks and sources</h2>
         <details>
-          <summary>Methods: the equal-budget run</summary>
+          <summary>How the equal-budget comparison was run</summary>
           <p>Setting: d = 300, T0 = 600, T = 1000, n = 10, lambda = 0, sigma = 0.1, sigma0 = 0.2, isotropic Gaussian inputs, fresh inputs every generation. Each of the 20 seeds runs all three schedules. Test error is the exact squared distance to the true weights, which equals the paper's definition when the input covariance is the identity. The protocol and code were sealed before the run.</p>
         </details>
         <details>
