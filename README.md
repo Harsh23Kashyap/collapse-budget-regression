@@ -2,13 +2,16 @@
 
 This study builds on "Model Collapse Demystified: The Case of Regression" by Dohmatob, Feng and Kempe (arXiv 2402.07712v2, NeurIPS 2024). The paper releases no code, so this repository reimplements its Theorem 4.1 setting in numpy, checks it against the paper, and runs one extension.
 
+- [Live study and interactive explorer](https://harsh23kashyap.github.io/collapse-budget-regression/)
+- [GitHub repository](https://github.com/Harsh23Kashyap/collapse-budget-regression)
+
 ## Question
 
 The paper's Remark after Theorem 4.1 suggests growing the generator data each generation (T_m = T0 m) to slow collapse. At the same total synthetic budget, is that schedule better than splitting the budget equally?
 
 ## Finding
 
-At 33,000 synthetic samples over n = 10 generations (d = 300, T0 = 600, T = 1000, lambda = 0), the growing schedule T_m = 600 m gives a test error 2.018 times that of the equal split T_m = 3,300, over 20 of 20 evaluation seeds (95% bootstrap interval 1.921 to 2.125). The control, the equal split, measured 0.04428 against a Lemma A.1 prediction of 0.04431. The protocol was sealed before the run and its verdict is supported. So the Remark's gain over the constant schedule (0.40977 at 6,000 samples) comes from the larger budget, not from growing the generator data.
+At 33,000 synthetic samples over n = 10 generations (d = 300, T0 = 600, T = 1000, lambda = 0), the growing schedule T_m = 600 m gives a test error 2.018 times that of the equal split T_m = 3,300, over 20 of 20 evaluation seeds (95% bootstrap interval 1.921 to 2.125). The control, the equal split, measured 0.04428 against a Lemma A.1 prediction of 0.04431. The protocol was sealed before the run and its verdict is supported. The constant schedule used only 6,000 samples and had a test error of 0.40977. When both schedules used 33,000 samples, the equal split had the lower error.
 
 What failed: the Remark's harmonic approximation for the growing arm gives 0.06287, 30% below the measured 0.08937.
 
@@ -53,4 +56,4 @@ The extension runner refuses to overwrite an existing run folder and checks the 
 
 Our code is MIT licensed (LICENSE). The paper belongs to its authors and is cited, not copied. See THIRD_PARTY_NOTICES.md and DATA_AND_LICENSES.md.
 
-Written by Harsh Kashyap with AI assistance. This is an independent study, not affiliated with or endorsed by the paper's authors or New York University.
+Harsh Kashyap conducted this independent study. It has no affiliation with or endorsement from the paper’s authors or New York University.
