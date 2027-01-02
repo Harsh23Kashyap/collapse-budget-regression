@@ -91,23 +91,27 @@ function scheduleTable(growing: number[], equal: number[]): HTMLTableElement {
   return table;
 }
 
+const compactErrorChart = matchMedia("(max-width: 760px)");
+
 function drawStrip(data: Bench, selected: number): void {
   const rows = data.per_seed;
-  const W = 640, H = 240, left = 48, bottom = 28, top = 12;
+  const compact = compactErrorChart.matches;
+  const W = compact ? 260 : 640;
+  const H = 240, left = 48, bottom = 28, top = 12;
   const maxV = 0.11;
   const x = (i: number) => left + ((W - left - 12) * (i + 0.5)) / rows.length;
   const y = (v: number) => top + (H - top - bottom) * (1 - v / maxV);
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Per-seed test error, growing above equal split for every seed", width: W, height: H });
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Per-seed test error, growing above equal split for every seed", width: W, height: H, class: compact ? "compact-error-chart" : "" });
   for (const t of [0, 0.05, 0.1]) {
     svg.append(el("line", { x1: left, x2: W - 12, y1: y(t), y2: y(t), class: "grid" }));
     svg.append(el("text", { x: left - 6, y: y(t) + 4, class: "lbl mono", "text-anchor": "end" }, t.toFixed(2)));
   }
   rows.forEach((r, i) => {
-    if (r.seed === selected) svg.append(el("rect", { x: x(i) - 11, y: top, width: 22, height: H - top - bottom, class: "sel-band" }));
+    if (r.seed === selected) svg.append(el("rect", { x: x(i) - (compact ? 4 : 11), y: top, width: compact ? 8 : 22, height: H - top - bottom, class: "sel-band" }));
     svg.append(el("line", { x1: x(i), x2: x(i), y1: y(r.equal_budget), y2: y(r.growing), class: "stem" }));
-    svg.append(el("circle", { cx: x(i), cy: y(r.growing), r: 4.5, class: "dot-grow" }));
-    svg.append(el("circle", { cx: x(i), cy: y(r.equal_budget), r: 4, class: "dot-eq" }));
-    if (i % 5 === 0 || r.seed === selected) svg.append(el("text", { x: x(i), y: H - 8, class: "lbl mono", "text-anchor": "middle" }, String(r.seed)));
+    svg.append(el("circle", { cx: x(i), cy: y(r.growing), r: compact ? 2.8 : 4.5, class: "dot-grow" }));
+    svg.append(el("circle", { cx: x(i), cy: y(r.equal_budget), r: compact ? 2.5 : 4, class: "dot-eq" }));
+    if (compact ? i % 10 === 0 : i % 5 === 0 || r.seed === selected) svg.append(el("text", { x: x(i), y: H - 8, class: "lbl mono", "text-anchor": "middle" }, String(r.seed)));
   });
   $("#strip").replaceChildren(svg);
 }
@@ -119,6 +123,7 @@ function render(raw: StudyData): void {
   const example = seeds[0];
   const prefs = readPrefs(PREFS_KEY, { seed: example.seed, compare: "mean" });
   let selected = bySeed.has(Number(prefs.seed)) ? Number(prefs.seed) : example.seed;
+  compactErrorChart.onchange = () => drawStrip(data, selected);
   let compare = typeof prefs.compare === "string" ? prefs.compare : "mean";
 
   $("#ex-seed").textContent = String(example.seed);
