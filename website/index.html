@@ -27,14 +27,14 @@
     <div id="app">
       <section class="lead" aria-labelledby="q-title">
         <div class="lead-text">
-          <h2 id="q-title">How to split the same data budget</h2>
-          <p class="question">When a regression model is trained on data labelled by a model that was itself trained on synthetic labels, for 10 generations, how much test error builds up, and does it matter how the synthetic samples are split across those generations?</p>
-          <h3>What the paper showed</h3>
-          <p>Theorem 4.1 gives the test error in closed form: each generation adds its own variance term, so error grows with the number of generations. A Remark after the theorem suggests growing each generation's sample count, T_m = 600 m, to keep that growth in check.</p>
-          <h3>What we found at 33,000 samples over 10 generations</h3>
-          <p class="finding">Holding the total fixed at 33,000 samples, the growing schedule's test error is <strong class="fig">2.018</strong> times that of an equal split of 3,300 per generation, over 20 of 20 evaluation seeds (95% interval 1.921 to 2.125).</p>
-          <p>Control, the equal split: mean test error 0.04428 against a Lemma A.1 prediction of 0.04431.</p>
-          <p><a class="action" href="#bench">Open the seed bench</a></p>
+          <h2 id="q-title">Equal versus growing allocations</h2>
+          <p class="finding">With <strong>33,000 synthetic samples over 10 generations</strong>, allocating more samples to later generations gave <strong>2.02× the final test error</strong> of splitting the samples evenly. This regression simulation used 20 paired seeds.</p>
+          <p><a class="action" href="#bench">Compare the allocations on a saved seed</a></p>
+          <details>
+            <summary>See the comparison behind the result</summary>
+            <p>The growing schedule used 600 times the generation number. The equal schedule used 3,300 each time. The 95% interval for their error ratio was 1.921 to 2.125.</p>
+            <p>The paper also used a constant schedule of 600 samples per generation, which had a smaller total budget.</p>
+          </details>
         </div>
         <figure class="example" aria-labelledby="example-cap">
           <figcaption id="example-cap">Saved example, seed <span id="ex-seed" class="mono"></span>: samples per generation for the two schedules</figcaption>
@@ -67,7 +67,7 @@
         </section>
       </div>
 
-      <section id="bench" class="bench" aria-labelledby="bench-title">
+      <section id="bench" class="bench" aria-labelledby="bench-title" tabindex="-1">
         <h2 id="bench-title">Seed bench: 20 evaluation seeds at 33,000 samples over 10 generations</h2>
         <p class="note">Pick a seed to see its three test errors. Compare it with another seed or the 20-seed mean, then export the pair with its provenance.</p>
         <div class="bench-grid">
