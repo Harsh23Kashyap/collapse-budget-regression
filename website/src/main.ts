@@ -63,7 +63,13 @@ function drawLadder(data: Bench): void {
   const legend = document.createElement("p");
   legend.className = "legend";
   legend.innerHTML = '<span class="key key-thin"></span>growing, fewer samples than the equal split <span class="key key-grow"></span>growing, later generations <span class="key key-eq"></span>equal split';
-  $("#ladder").append(legend, scheduleTable(g, e));
+  const scrollRegion = document.createElement("div");
+  scrollRegion.className = "phone-schedule-region";
+  scrollRegion.setAttribute("role", "region");
+  scrollRegion.setAttribute("aria-label", "Samples per generation");
+  scrollRegion.tabIndex = 0;
+  scrollRegion.append(scheduleTable(g, e));
+  $("#ladder").append(legend, scrollRegion);
 }
 
 function scheduleTable(growing: number[], equal: number[]): HTMLTableElement {

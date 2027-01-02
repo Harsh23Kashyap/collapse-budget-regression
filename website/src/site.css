@@ -91,12 +91,16 @@ footer { margin-top: 3rem; padding-top: 1rem; padding-bottom: 3rem; border-top: 
 #status { font-family: var(--label); color: var(--muted); margin: 1rem 0 0; font-size: 0.8125rem; }
 @media (max-width: 40rem) { h1 { font-size: 1.5rem; } h2 { font-size: 1.25rem; } .question { font-size: 1.0625rem; } }
 
-.phone-schedule { display: none; }
+.phone-schedule-region { display: none; }
 
 @media (max-width: 40rem) {
   #ladder > svg, #ladder > .legend { display: none; }
+  .phone-schedule-region {
+    display: block;
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
   .phone-schedule {
-    display: table;
     width: 100%;
     border-collapse: collapse;
     font-size: 0.875rem;
