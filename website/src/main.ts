@@ -63,7 +63,32 @@ function drawLadder(data: Bench): void {
   const legend = document.createElement("p");
   legend.className = "legend";
   legend.innerHTML = '<span class="key key-thin"></span>growing, fewer samples than the equal split <span class="key key-grow"></span>growing, later generations <span class="key key-eq"></span>equal split';
-  $("#ladder").append(legend);
+  $("#ladder").append(legend, scheduleTable(g, e));
+}
+
+function scheduleTable(growing: number[], equal: number[]): HTMLTableElement {
+  const table = document.createElement("table");
+  table.className = "phone-schedule";
+  table.createCaption().textContent = "Samples per generation";
+  const headings = table.createTHead().insertRow();
+  for (const title of ["Generation", "Growing", "Equal split"]) {
+    const heading = document.createElement("th");
+    heading.scope = "col";
+    heading.textContent = title;
+    headings.append(heading);
+  }
+  const body = table.createTBody();
+  growing.forEach((count, index) => {
+    const row = body.insertRow();
+    const heading = document.createElement("th");
+    heading.scope = "row";
+    heading.textContent = String(index + 1);
+    row.append(heading);
+    for (const value of [count, equal[index]]) {
+      row.insertCell().textContent = value.toLocaleString("en-US");
+    }
+  });
+  return table;
 }
 
 function drawStrip(data: Bench, selected: number): void {
